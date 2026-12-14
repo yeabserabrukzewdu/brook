@@ -1,0 +1,366 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Brook BK portfolio</title>
+<meta name="claude:search" content="Animated portfolio website for Brook BK, an Ethiopian dancer and choreographer. Shows profile, disciplines, experience, videos, services and booking details, with kinetic stretching type, light trails and a playable eight-count beat.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: full-bleed stage-colour bands; stretching poster type; an 8-count as the recurring rhythm. Single committed look. */
+:root{
+  --cobalt:#2a17d9; --ink:#0c0826; --bone:#f4f1ff; --flare:#ff5c35; --pink:#ff9ecb;
+  --display:'Anybody','Arial Narrow',Impact,sans-serif; --body:'Instrument Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font:17px/1.6 var(--body);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:30}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h2{font-family:var(--display);font-weight:850;font-stretch:70%;text-transform:uppercase;font-size:clamp(3rem,10vw,7.5rem);line-height:.9;text-wrap:balance}
+h3{font-family:var(--display);font-weight:750;text-transform:uppercase;line-height:1.05}
+section{padding-block:clamp(64px,10vw,130px);scroll-margin-top:60px}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ink);border-bottom:1px solid #f4f1ff22}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.logo{font:900 1.15rem var(--display);font-stretch:130%;text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:22px;font-size:.9rem;font-weight:500}
+.links a{text-decoration:none;position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--flare);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.links a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 .95rem var(--body);padding:14px 24px;border-radius:99px;border:2px solid var(--bone);background:none;color:var(--bone);cursor:pointer;text-decoration:none;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-3px) rotate(-1.5deg);background:var(--bone);color:var(--ink)}
+.btn.hot{background:var(--flare);border-color:var(--flare);color:var(--ink)}
+.btn.sm{padding:7px 16px;font-size:.85rem}
+#progress{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--flare);transform:scaleX(0);transform-origin:left}
+
+.hero{position:relative;background:var(--cobalt);overflow:hidden}
+#trails{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;padding-block:clamp(36px,6vw,70px) 40px}
+.role{font-weight:600;font-size:clamp(.9rem,2vw,1.15rem)}
+h1{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.82;margin:18px 0 28px;user-select:none}
+h1 .line{display:block;white-space:nowrap;font-size:22vw}
+h1 .line span{display:inline-block;font-variation-settings:"wdth" 100;animation:drop .9s cubic-bezier(.2,1.5,.4,1) backwards}
+h1 .line:last-child{color:var(--flare)}
+@keyframes drop{from{transform:translateY(-60%) rotate(-12deg) scaleY(1.5);opacity:0}}
+.heroRow{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-end}
+.tag{font:700 clamp(1.3rem,3vw,2.1rem)/1.15 var(--display);text-transform:uppercase;max-width:20ch}
+.intro{max-width:46ch;margin-top:12px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.counts{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:42px}
+.counts i{font:800 clamp(1rem,3vw,1.8rem) var(--display);font-style:normal;text-align:center;border-top:6px solid #f4f1ff40;padding-top:6px;transition:transform .12s,border-color .12s,color .12s}
+.counts i.on{border-color:var(--flare);color:var(--pink);transform:translateY(-8px)}
+
+.tape{background:var(--flare);color:var(--ink);overflow:hidden;white-space:nowrap;padding:14px 0;transform:rotate(-2deg) scale(1.03);}
+.clip{overflow-x:clip;position:relative;z-index:2;margin-block:-32px;padding-block:14px}
+.tape div{display:inline-block;animation:slide 24s linear infinite;font:850 clamp(1.4rem,4vw,2.6rem) var(--display);font-stretch:120%;text-transform:uppercase}
+.tape span::after{content:"✦";margin:0 28px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px;margin-top:40px}
+.lead{font-size:1.3rem;line-height:1.5}
+.cols p+p{margin-top:18px}
+.quote{background:var(--pink);color:var(--ink)}
+.quote blockquote{font:800 clamp(1.8rem,5vw,4rem)/1.08 var(--display);text-transform:uppercase;text-wrap:balance}
+.quote cite{display:block;margin-top:24px;font-style:normal;font-weight:600}
+
+.disc{margin-top:44px;border-top:2px solid var(--bone)}
+.row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center;padding:28px 12px;border-bottom:2px solid var(--bone);position:relative;isolation:isolate}
+.row::before{content:"";position:absolute;inset:0;background:var(--cobalt);z-index:-1;transform:scaleY(0);transform-origin:bottom;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.row:hover::before{transform:scaleY(1)}
+.row h3{font-size:clamp(1.6rem,4.5vw,3.4rem);font-stretch:75%;transition:font-stretch .45s}
+.row:hover h3{font-stretch:105%}
+
+.light{background:var(--bone);color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 24px}
+.filters button{font:600 .9rem var(--body);padding:9px 18px;border-radius:99px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bone)}
+.xp{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.xp li{border:2px solid var(--ink);padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:170px;transition:background .25s,color .25s,transform .25s}
+.xp li:hover{background:var(--cobalt);color:var(--bone);transform:translateY(-6px) rotate(-1deg)}
+.xp small{font-weight:600;font-size:.85rem}
+.xp strong{font:750 1.45rem/1.15 var(--display)}
+
+.moves{background:var(--cobalt)}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding-bottom:16px}
+.frame{flex:0 0 min(78%,360px);min-width:0;aspect-ratio:3/4;scroll-snap-align:start;position:relative;overflow:hidden;background:var(--ink);display:flex;align-items:flex-end}
+.frame .art{position:absolute;inset:-30%;background:conic-gradient(from 20deg,var(--flare),var(--cobalt),var(--pink),var(--ink),var(--flare));filter:blur(38px);animation:spin 14s linear infinite}
+.frame:nth-child(2) .art{animation-direction:reverse;animation-duration:11s}
+.frame:nth-child(3) .art{animation-duration:18s;filter:blur(38px) hue-rotate(40deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame h3{position:relative;width:100%;padding:60px 20px 20px;font-size:2rem;background:linear-gradient(transparent,#0c0826dd)}
+.ctrl{display:flex;gap:10px;margin-top:8px}
+
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:40px}
+.vid{border:2px solid var(--bone);padding:26px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;transition:background .25s,color .25s}
+.vid h3{font-size:clamp(2.2rem,5vw,3.2rem);font-stretch:70%}
+.play{width:64px;height:64px;border-radius:50%;background:var(--flare);position:relative}
+.play::after{content:"";position:absolute;left:25px;top:20px;border-left:19px solid var(--ink);border-block:12px solid transparent}
+a.vid:hover{background:var(--bone);color:var(--ink)}
+a.vid:hover .play{animation:pulse .6s infinite alternate}
+@keyframes pulse{to{transform:scale(1.18)}}
+
+.serv{margin-top:40px}
+.serv details{border-bottom:2px solid var(--ink)}
+.serv summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;font:800 clamp(1.5rem,4.5vw,3rem)/1.05 var(--display);font-stretch:80%;text-transform:uppercase}
+.serv summary::-webkit-details-marker{display:none}
+.serv summary::after{content:"+";font-size:1.5em;transition:transform .3s}
+.serv details[open] summary::after{transform:rotate(45deg)}
+.serv details p{padding-bottom:26px;font-size:1.2rem}
+.serveBand{background:var(--flare);color:var(--ink)}
+
+.contact{background:var(--cobalt)}
+.contact dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px;margin-top:44px}
+.contact dl div{border-top:2px solid var(--bone);padding-top:14px;min-width:0}
+.contact dt{font-size:.85rem;font-weight:600}
+.contact dd{font:700 1.35rem var(--display);overflow-wrap:anywhere;margin:6px 0 10px}
+footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:.9rem}
+
+@media(max-width:760px){.links{display:none}.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">BROOK BK</a>
+    <div class="links"><a href="#profile">Profile</a><a href="#work">Experience</a><a href="#videos">Videos</a><a href="#services">Services</a></div>
+    <a class="btn hot sm" href="#book">Book Brook</a>
+  </div>
+  <div id="progress"></div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="trails" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="role">Dancer, choreographer, performer, entertainer and content creator from Ethiopia</p>
+    <h1 aria-label="Brook BK"><span class="line" aria-hidden="true">BROOK</span><span class="line" aria-hidden="true">BK</span></h1>
+    <div class="heroRow">
+      <div style="min-width:0">
+        <p class="tag">Movement with identity. Performance with feeling.</p>
+        <p class="intro">Available for performances, choreography, workshops, creative campaigns and collaborations.</p>
+      </div>
+      <div class="actions">
+        <button class="btn hot" id="beat" aria-pressed="false">▶ Play the beat</button>
+        <a class="btn" href="#videos">Watch him move</a>
+      </div>
+    </div>
+    <div class="counts" id="counts" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i></div>
+  </div>
+</header>
+
+<div class="clip"><div class="tape" aria-hidden="true"><div id="tape"></div></div></div>
+
+<main>
+<section id="profile">
+  <div class="wrap">
+    <h2 class="pop">More than steps</h2>
+    <div class="cols">
+      <div class="pop">
+        <p class="lead">Brook BK is an Ethiopian dancer, choreographer, performer, entertainer and digital content creator.</p>
+        <p>His connection to dance began in childhood, when music at family gatherings and on television naturally drew him to move, express and perform.</p>
+      </div>
+      <div class="pop">
+        <p>His artistic identity is built around personal style, energy and expressive performance. He wants movement, emotion and character to work together on stage or screen, creating performances that feel memorable and authentic.</p>
+        <p>His approach combines musicality, expressive movement, stage presence and individuality, in performances that communicate a feeling, tell a story and connect with an audience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap pop">
+    <blockquote>“I want people to recognize my own style and the energy I bring. For me, dance is not only movement; it is also emotion, identity and the way I communicate.”</blockquote>
+    <cite>Brook BK</cite>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="pop">What he does</h2>
+    <div class="disc">
+      <div class="row pop"><h3>Dance &amp; performance</h3><p>Stage performance, dance presentation, movement expression and live entertainment.</p></div>
+      <div class="row pop"><h3>Choreography</h3><p>Creating and shaping movement for performances, music and visual concepts.</p></div>
+      <div class="row pop"><h3>Content creation</h3><p>Dance-led social content, short-form video performance and creative storytelling.</p></div>
+      <div class="row pop"><h3>Workshops</h3><p>Sharing movement and dance with learners, including experience teaching children.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="work">
+  <div class="wrap">
+    <h2 class="pop">Selected experience</h2>
+    <div class="filters" role="group" aria-label="Filter experience">
+      <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="Commercial">Commercial</button><button aria-pressed="false" data-f="Stage">Stage</button><button aria-pressed="false" data-f="Teaching">Teaching</button><button aria-pressed="false" data-f="Competition">Competition</button><button aria-pressed="false" data-f="Collaboration">Collaborations</button>
+    </div>
+    <ul class="xp">
+      <li data-c="Commercial"><small>Commercial</small><strong>Featured in a TV commercial for Sanchez Chips</strong></li>
+      <li data-c="Commercial"><small>Commercial</small><strong>Featured in promotional imagery for Diamond Kedus Giyorgis beer</strong></li>
+      <li data-c="Stage"><small>Stage</small><strong>Performed Michael Jackson choreography on stage</strong></li>
+      <li data-c="Stage"><small>Stage</small><strong>Guest performer at a street-dance performance in a park</strong></li>
+      <li data-c="Stage"><small>Stage</small><strong>Dance battles, with earlier footage on YouTube</strong></li>
+      <li data-c="Competition"><small>Competition</small><strong>Second place with his team in a televised dance competition</strong></li>
+      <li data-c="Teaching"><small>Teaching</small><strong>Taught a dance class for children</strong></li>
+      <li data-c="Teaching"><small>Development</small><strong>Contemporary dance session with a Korean instructor</strong></li>
+      <li data-c="Collaboration"><small>Fashion</small><strong>Fashion and styling relationship with Tomi Fashion</strong></li>
+      <li data-c="Collaboration"><small>Creative</small><strong>Creative collaboration with Desperados (not a sponsorship)</strong></li>
+    </ul>
+  </div>
+</section>
+
+<section class="moves">
+  <div class="wrap">
+    <h2 class="pop">In motion</h2>
+    <p style="margin-top:16px">Dance, workshops, performance and creative fashion.</p>
+    <div class="strip" id="strip" tabindex="0" aria-label="Gallery"></div>
+    <div class="ctrl"><button class="btn sm" data-s="-1" aria-label="Previous">←</button><button class="btn sm" data-s="1" aria-label="Next">→</button></div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="wrap">
+    <h2 class="pop">Watch</h2>
+    <div class="vids" id="vids"></div>
+  </div>
+</section>
+
+<section class="serveBand" id="services">
+  <div class="wrap">
+    <h2 class="pop">Work with Brook</h2>
+    <div class="serv">
+      <details name="s" open><summary>Live performance</summary><p>Events, festivals, stages, showcases and entertainment productions.</p></details>
+      <details name="s"><summary>Choreography</summary><p>Movement creation for artists, music videos, stage pieces and branded content.</p></details>
+      <details name="s"><summary>Dance workshops</summary><p>Dance sessions for groups, communities and young learners.</p></details>
+      <details name="s"><summary>Brand collaborations</summary><p>Dance-led campaigns, promotional videos and event activations.</p></details>
+      <details name="s"><summary>Digital content</summary><p>TikTok, Instagram and cross-platform creative content.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="book">
+  <div class="wrap">
+    <h2 class="pop">Let’s make it move</h2>
+    <p class="lead" style="margin-top:20px">Booking Brook BK, based in Ethiopia.</p>
+    <dl id="contacts"></dl>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Brook BK, artist portfolio 2026</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+/* ===== EDIT HERE: fill these in and the page updates itself ===== */
+const SITE = {
+  instagram: {handle:"", url:""},
+  tiktok:    {handle:"", url:""},
+  youtube:   {handle:"", url:""},
+  email: "", phone: "",
+  videos: {tiktok:"", youtube:"", instagram:""},
+  photos: ["","","",""]   // same order as the gallery
+};
+/* ================================================================ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
+
+const words=["Dancer","Choreographer","Performer","Entertainer","Content creator"];
+for(let k=0;k<4;k++)words.forEach(w=>$('#tape').append(el('span','',w)));
+
+["Stage","Workshops","Movement practice","Fashion"].forEach((t,i)=>{
+  const f=el('figure','frame');
+  if(SITE.photos[i]){const im=el('img');im.src=SITE.photos[i];im.alt='Brook BK, '+t.toLowerCase();f.append(im)}
+  else f.append(el('div','art'));
+  f.append(el('h3','',t));$('#strip').append(f);
+});
+$$('[data-s]').forEach(b=>b.onclick=()=>$('#strip').scrollBy({left:b.dataset.s*376,behavior:calm?'auto':'smooth'}));
+
+[["TikTok","tiktok"],["YouTube","youtube"],["Instagram","instagram"]].forEach(([name,key])=>{
+  const url=SITE.videos[key], v=el(url?'a':'div','vid pop');
+  if(url){v.href=url;v.target='_blank';v.rel='noopener'}
+  const t=el('div');t.append(el('h3','',name),el('p','',url?(key==='instagram'?'View the reel':'View the video'):'Video link coming soon'));
+  v.append(el('span','play'),t);$('#vids').append(v);
+});
+
+[["Instagram",SITE.instagram.handle,SITE.instagram.url],["TikTok",SITE.tiktok.handle,SITE.tiktok.url],["YouTube",SITE.youtube.handle,SITE.youtube.url],["Email",SITE.email],["Phone",SITE.phone]].forEach(([k,val,url])=>{
+  const d=el('div'),dd=el('dd','',val||'Coming soon');d.append(el('dt','',k),dd);
+  if(val&&url){const a=el('a','btn sm','Open');a.href=url;a.target='_blank';a.rel='noopener';d.append(a)}
+  else if(val){const b=el('button','btn sm','Copy');b.onclick=()=>navigator.clipboard.writeText(val).then(()=>b.textContent='Copied').catch(()=>getSelection().selectAllChildren(dd));d.append(b)}
+  $('#contacts').append(d);
+});
+
+$$('.filters button').forEach(b=>b.onclick=()=>{
+  $$('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $$('.xp li').forEach(li=>{li.hidden=!(b.dataset.f==='all'||li.dataset.c===b.dataset.f);
+    if(!li.hidden&&!calm)li.animate([{transform:'scale(.85) rotate(-3deg)',opacity:0},{transform:'none',opacity:1}],{duration:350,easing:'cubic-bezier(.2,1.4,.4,1)'})});
+});
+
+/* entrance motion: content is visible at rest, this only animates it as it arrives */
+if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+  e.target.animate([{transform:'translateY(70px) skewY(3deg)',opacity:0},{transform:'none',opacity:1}],{duration:800,easing:'cubic-bezier(.16,1,.3,1)'})}),{threshold:.1});
+  $$('.pop').forEach(n=>io.observe(n));}
+
+addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.transform=`scaleX(${scrollY/(h.scrollHeight-innerHeight)})`},{passive:true});
+
+/* stretching name */
+const lines=$$('h1 .line').map(l=>{const t=l.textContent;l.textContent='';return [...t].map((c,i)=>{const s=el('span','',c);s.style.animationDelay=(i*.08)+'s';l.append(s);return s})});
+let px=-999,py=-999,kick=0;
+function fit(){
+  const w=$('.hero .wrap'),cs=getComputedStyle(w),avail=w.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  const probe=$('h1 .line');lines.flat().forEach(s=>s.style.fontVariationSettings='"wdth" 100');
+  probe.style.fontSize='100px';
+  const width=lines[0].reduce((a,s)=>a+s.offsetWidth,0);
+  const size=Math.min(100*avail*.95/width,330,Math.max(120,innerHeight*.27));
+  $$('h1 .line').forEach(l=>l.style.fontSize=size+'px');
+}
+fit();document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',fit);
+
+/* beat: synthesised, starts only on tap */
+let ac,timer,next,step=0,noise;const queue=[];
+function tone(t,f0,f1,dur,vol){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur)}
+function hiss(t,freq,dur,vol){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise;f.type='highpass';f.frequency.value=freq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f).connect(g).connect(ac.destination);s.start(t);s.stop(t+dur)}
+function schedule(){while(next<ac.currentTime+.12){const e=step%16;
+  if([0,3,8,10,11].includes(e))tone(next,150,42,.22,.8);
+  if(e===4||e===12)hiss(next,1400,.16,.4);
+  hiss(next,8000,.04,.14);
+  if(e===6||e===14)tone(next,98,98,.2,.25);
+  if(e%2===0)queue.push({t:next,n:e/2});
+  next+=60/104/2;step++}}
+$('#beat').onclick=async()=>{const b=$('#beat');
+  if(timer){clearInterval(timer);timer=0;queue.length=0;b.textContent='▶ Play the beat';b.setAttribute('aria-pressed','false');$$('.counts i').forEach(i=>i.classList.remove('on'));return}
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();await ac.resume();
+  if(timer)return;
+  if(!noise){noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  step=0;next=ac.currentTime+.05;timer=setInterval(schedule,30);b.textContent='■ Stop the beat';b.setAttribute('aria-pressed','true');
+};
+
+/* light trails + name motion */
+const cv=$('#trails'),cx=cv.getContext('2d'),hero=$('.hero');
+const ribbons=[['#ff5c35',9,.9,1.3,0],['#ff9ecb',4,1.2,.8,2],['#f4f1ff',1.5,.7,1.7,4]].map(([c,w,a,b,p])=>({c,w,a,b,p,pts:[]}));
+const pointer=[];
+function size(){const r=hero.getBoundingClientRect(),d=Math.min(devicePixelRatio,2);cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0)}
+new ResizeObserver(()=>{size();if(calm)draw(4000)}).observe(hero);
+hero.addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;const r=hero.getBoundingClientRect();pointer.push({x:e.clientX-r.left,y:e.clientY-r.top});if(pointer.length>28)pointer.shift()});
+hero.addEventListener('pointerleave',()=>{px=py=-999});
+function stroke(pts,c,w){cx.strokeStyle=c;cx.lineCap='round';for(let i=1;i<pts.length;i++){const k=i/pts.length;cx.globalAlpha=k*.75;cx.lineWidth=w*k;cx.beginPath();cx.moveTo(pts[i-1].x,pts[i-1].y);cx.lineTo(pts[i].x,pts[i].y);cx.stroke()}cx.globalAlpha=1}
+function draw(ms){
+  const W=hero.clientWidth,H=hero.clientHeight,t=ms/1000;cx.clearRect(0,0,W,H);
+  ribbons.forEach(r=>{r.pts=[];for(let i=0;i<70;i++){const u=t*.8-(70-i)*.022;r.pts.push({x:W*(.5+.46*Math.sin(u*r.a+r.p)*Math.cos(u*.23)),y:H*(.45+.36*Math.sin(u*r.b+r.p*2))})}stroke(r.pts,r.c,r.w*(1+kick*2))});
+  stroke(pointer,'#f4f1ff',14);if(pointer.length)pointer.shift();
+}
+function frame(ms){
+  if(ac&&timer){while(queue.length&&queue[0].t<=ac.currentTime){const q=queue.shift();$$('.counts i').forEach((i,k)=>i.classList.toggle('on',k===q.n));kick=1}}
+  kick*=.9;
+  if(hero.getBoundingClientRect().bottom>0){
+    draw(ms);
+    lines.forEach(line=>{
+      const d=line.map((s,i)=>{const r=s.getBoundingClientRect(),near=Math.max(0,1-Math.hypot(px-(r.left+r.width/2),py-(r.top+r.height/2))/260);
+        return Math.sin(ms/600+i*2*Math.PI/line.length)*22+near*40});
+      const mean=d.reduce((a,b)=>a+b,0)/d.length;
+      line.forEach((s,i)=>{s.style.fontVariationSettings=`"wdth" ${(100+d[i]-mean).toFixed(1)}`;s.style.translate=`0 ${(-kick*(i%2?14:4)).toFixed(1)}px`});
+    });
+  }
+  requestAnimationFrame(frame);
+}
+if(!calm)requestAnimationFrame(frame);
+else $('#beat').hidden=true;
+</script>
+
+</body></html>

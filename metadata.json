@@ -1,0 +1,6 @@
+{
+  "name": "Brook BK Portfolio",
+  "description": "Animated portfolio website for Brook BK, an Ethiopian dancer and choreographer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #111114;
+  --color-charcoal: #19191e;
+  --color-ivory: #f3f0ea;
+  --color-paper: #faf8f4;
+  --color-gold: #b89552;
+  --color-gold-bright: #d4b06a;
+  --color-gold-deep: #8f6e34;
+  --color-sand: #c8c3b8;
+  --color-taupe: #5a554c;
+
+  --font-display: "Anybody", "Arial Narrow", Impact, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  body {
+    background-color: var(--color-obsidian);
+    color: var(--color-ivory);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold-bright);
+    outline-offset: 3px;
+  }
+}
+
+@keyframes letterDrop {
+  from {
+    transform: translateY(-60%) rotate(-12deg) scaleY(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes marqueeSlide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes spinArt {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulsePlay {
+  to {
+    transform: scale(1.18);
+  }
+}
+
+.animate-letter-drop {
+  animation: letterDrop 0.9s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
+}
+
+.animate-marquee {
+  animation: marqueeSlide 24s linear infinite;
+}
+
+.animate-spin-art {
+  animation: spinArt 14s linear infinite;
+}
+
+.animate-spin-art-rev {
+  animation: spinArt 11s linear infinite reverse;
+}
+
+.animate-spin-art-slow {
+  animation: spinArt 18s linear infinite;
+}
+
+.group:hover .group-hover-pulse-play {
+  animation: pulsePlay 0.6s infinite alternate;
+}
+
+.heading-condensed {
+  font-stretch: 70%;
+}
+
+.heading-condensed-80 {
+  font-stretch: 80%;
+}
+
+.logo-stretched {
+  font-stretch: 130%;
+}
+
+.tape-stretched {
+  font-stretch: 120%;
+}
+
+.discipline-title {
+  font-stretch: 75%;
+  transition: font-stretch 0.45s ease;
+}
+
+.discipline-row:hover .discipline-title {
+  font-stretch: 105%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
