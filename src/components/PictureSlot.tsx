@@ -57,7 +57,9 @@ export function PictureSlot({
       {hasImage ? (
         <img
           src={photo.src}
-          alt={photo.title}
+          alt={`${photo.title} — ${photo.caption}`}
+          loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
           className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"

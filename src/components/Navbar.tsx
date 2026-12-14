@@ -16,7 +16,10 @@ export function Navbar() {
   });
 
   return (
-    <nav className="sticky top-[env(safe-area-inset-top,0px)] z-20 bg-obsidian/95 backdrop-blur-md border-b border-gold/25">
+    <nav
+      aria-label="Primary navigation"
+      className="sticky top-[env(safe-area-inset-top,0px)] z-20 bg-obsidian/95 backdrop-blur-md border-b border-gold/25"
+    >
       <div className="max-w-[1180px] mx-auto px-5 py-3 flex justify-between items-center gap-8">
         <a
           href="#top"

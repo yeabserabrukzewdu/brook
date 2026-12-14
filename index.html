@@ -3,26 +3,80 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Brook BK Portfolio</title>
+    <title>Brook BK – Ethiopian Dancer, Choreographer &amp; Performer</title>
     <meta
       name="description"
-      content="Animated portfolio website for Brook BK, an Ethiopian dancer and choreographer. Shows profile, disciplines, experience, videos, services and booking details."
+      content="Explore Brook BK's choreography, live performances, workshops, and TikTok reels. Book the Ethiopian dancer and creator for shows and campaigns."
     />
-    <meta property="og:title" content="Brook BK Portfolio" />
+    <meta
+      name="keywords"
+      content="Brook BK, Ethiopian dancer, choreographer Ethiopia, live performance, dance workshops, TikTok dance creator, Addis Ababa choreographer"
+    />
+    <meta name="author" content="Brook BK" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#111114" />
+
+    <!-- OpenGraph Social Card -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Brook BK" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Brook BK – Ethiopian Dancer, Choreographer &amp; Performer" />
     <meta
       property="og:description"
-      content="Animated portfolio website for Brook BK, an Ethiopian dancer and choreographer."
+      content="Explore Brook BK's choreography, live performances, workshops, and TikTok reels. Book the Ethiopian dancer and creator for shows and campaigns."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/11.JPG" />
+    <meta property="og:image:alt" content="Brook BK dancing at the center of a studio floor" />
+
+    <!-- Twitter / X Social Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Brook BK – Ethiopian Dancer, Choreographer &amp; Performer" />
+    <meta
+      name="twitter:description"
+      content="Explore Brook BK's choreography, live performances, workshops, and TikTok reels. Book the Ethiopian dancer and creator for shows and campaigns."
+    />
+    <meta name="twitter:image" content="/11.JPG" />
+    <meta name="twitter:image:alt" content="Brook BK dancing at the center of a studio floor" />
+
+    <!-- Font Performance Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400;500;600&display=swap"
     />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json" id="brook-bk-jsonld">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "name": "Brook BK – Ethiopian Dancer, Choreographer & Performer",
+        "description": "Official artist portfolio for Brook BK, an Ethiopian dancer, choreographer, performer, entertainer, and digital content creator.",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Brook BK",
+          "jobTitle": "Dancer, Choreographer & Content Creator",
+          "description": "Ethiopian dancer, choreographer, performer, entertainer and digital content creator available for live performances, choreography, workshops, brand collaborations, and digital content.",
+          "nationality": "Ethiopian",
+          "homeLocation": {
+            "@type": "Country",
+            "name": "Ethiopia"
+          },
+          "knowsAbout": [
+            "Dance",
+            "Choreography",
+            "Live Performance",
+            "Dance Workshops",
+            "Digital Content Creation"
+          ],
+          "image": "/11.JPG"
+        }
+      }
+    </script>
   </head>
   <body class="bg-[#111114] text-[#f3f0ea] antialiased overflow-x-hidden">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

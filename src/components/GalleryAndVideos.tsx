@@ -50,7 +50,9 @@ function TikTokSlideCard({
       {hasThumb ? (
         <img
           src={slide.thumbnailUrl}
-          alt={slide.title}
+          alt={`${slide.title} — ${slide.caption}`}
+          loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setThumbFailed(true)}
           className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"

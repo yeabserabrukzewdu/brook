@@ -427,7 +427,9 @@ export function HeroSection({ reducedMotion }: HeroSectionProps) {
         {hasHeroPoster ? (
           <img
             src={SITE.hero.posterUrl}
-            alt="Brook BK stage background"
+            alt="Brook BK performing on a studio dance floor"
+            fetchPriority="high"
+            decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setPosterFailed(true)}
             className="w-full h-full object-cover object-center scale-[1.02]"
@@ -484,10 +486,10 @@ export function HeroSection({ reducedMotion }: HeroSectionProps) {
           Dancer • Choreographer • Performer • Entertainer • Content Creator
         </p>
 
-        <h1
-          aria-label="Brook BK"
-          className="font-display font-black uppercase leading-[0.82] mt-[18px] mb-[28px] select-none"
-        >
+        <h1 className="font-display font-black uppercase leading-[0.82] mt-[18px] mb-[28px] select-none">
+          <span className="sr-only">
+            Brook BK — Ethiopian Dancer, Choreographer, Performer and Content Creator
+          </span>
           {HERO_LINES.map((word, lineIdx) => (
             <span
               key={word}

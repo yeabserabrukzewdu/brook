@@ -10,8 +10,10 @@ import { ServicesAndContact } from './ServicesAndContact';
 import { PhotoLightboxModal } from './PhotoLightboxModal';
 import { SITE } from '../data/portfolioData';
 import { useReducedMotion } from '../hooks/usePortfolioMotion';
+import { useSeoMetadata } from '../hooks/useSeoMetadata';
 
 export function BrookPortfolio() {
+  useSeoMetadata();
   const reducedMotion = useReducedMotion();
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(
     null
