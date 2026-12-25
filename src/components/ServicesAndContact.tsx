@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { SERVICES, SITE } from '../data/portfolioData';
+import { SERVICES, SITE, type ContentPackage } from '../data/portfolioData';
 import { SCROLL_EASE, SCROLL_REVEAL_VIEWPORT } from '../hooks/usePortfolioMotion';
 
 interface ContactEntry {
@@ -9,7 +9,15 @@ interface ContactEntry {
   url?: string;
 }
 
-export function ServicesAndContact() {
+interface ServicesAndContactProps {
+  selectedPackage: ContentPackage | null;
+  onClearPackage: () => void;
+}
+
+export function ServicesAndContact({
+  selectedPackage,
+  onClearPackage,
+}: ServicesAndContactProps) {
   const [openServiceIndex, setOpenServiceIndex] = useState<number | null>(0);
   const [copiedLabel, setCopiedLabel] = useState<string | null>(null);
 
@@ -153,6 +161,57 @@ export function ServicesAndContact() {
           >
             Booking Brook BK, based in Ethiopia.
           </motion.p>
+
+          <AnimatePresence initial={false}>
+            {selectedPackage && (
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.28, ease: SCROLL_EASE }}
+                className="mt-8 p-5 sm:p-6 border border-gold bg-charcoal/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              >
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-gold-bright">
+                    Selected Package
+                  </p>
+                  <p className="font-display font-bold text-xl sm:text-2xl text-ivory mt-1">
+                    {selectedPackage.name}{' '}
+                    <span className="text-gold-bright tabular-nums">
+                      — {selectedPackage.price} {selectedPackage.currency}
+                    </span>
+                  </p>
+                  <p className="text-sm text-sand mt-1">
+                    {selectedPackage.features.join(' · ')}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-2.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      void handleCopy(
+                        'package-inquiry',
+                        `Hi Brook BK, I would like to book the ${selectedPackage.name} package (${selectedPackage.price} ${selectedPackage.currency}): ${selectedPackage.features.join(', ')}.`
+                      )
+                    }
+                    className="inline-flex items-center justify-center font-body font-semibold text-[0.85rem] px-4 py-2 rounded-full border border-gold bg-gold text-obsidian cursor-pointer transition-colors hover:bg-gold-bright hover:border-gold-bright whitespace-nowrap shrink-0"
+                  >
+                    {copiedLabel === 'package-inquiry'
+                      ? 'Inquiry Copied'
+                      : 'Copy Inquiry'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onClearPackage}
+                    className="inline-flex items-center justify-center font-body font-semibold text-[0.85rem] px-4 py-2 rounded-full border border-gold/50 bg-transparent text-sand cursor-pointer transition-colors hover:border-gold hover:text-ivory whitespace-nowrap shrink-0"
+                  >
+                    Clear
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-11">
             {contacts.map((entry, idx) => (

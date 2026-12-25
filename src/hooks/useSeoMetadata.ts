@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { SERVICES, SITE } from '../data/portfolioData';
+import { CONTENT_PACKAGES, SERVICES, SITE } from '../data/portfolioData';
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(
@@ -71,15 +71,27 @@ export function useSeoMetadata() {
         ...(sameAs.length > 0 ? { sameAs } : {}),
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
-          name: 'Performance & Choreography Services',
-          itemListElement: SERVICES.map((service) => ({
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: service.title,
-              description: service.description,
-            },
-          })),
+          name: 'Performance, Choreography & Content Packages',
+          itemListElement: [
+            ...CONTENT_PACKAGES.map((pkg) => ({
+              '@type': 'Offer',
+              price: pkg.price.replace(/,/g, ''),
+              priceCurrency: pkg.currency,
+              itemOffered: {
+                '@type': 'Service',
+                name: pkg.name,
+                description: pkg.features.join(', '),
+              },
+            })),
+            ...SERVICES.map((service) => ({
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: service.title,
+                description: service.description,
+              },
+            })),
+          ],
         },
       },
     };

@@ -6,9 +6,10 @@ import { MarqueeTape } from './MarqueeTape';
 import { ProfileAndDisciplines } from './ProfileAndDisciplines';
 import { ExperienceSection } from './ExperienceSection';
 import { GalleryAndVideos } from './GalleryAndVideos';
+import { PackagesSection } from './PackagesSection';
 import { ServicesAndContact } from './ServicesAndContact';
 import { PhotoLightboxModal } from './PhotoLightboxModal';
-import { SITE } from '../data/portfolioData';
+import { SITE, type ContentPackage } from '../data/portfolioData';
 import { useReducedMotion } from '../hooks/usePortfolioMotion';
 import { useSeoMetadata } from '../hooks/useSeoMetadata';
 
@@ -16,6 +17,9 @@ export function BrookPortfolio() {
   useSeoMetadata();
   const reducedMotion = useReducedMotion();
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(
+    null
+  );
+  const [selectedPackage, setSelectedPackage] = useState<ContentPackage | null>(
     null
   );
 
@@ -36,7 +40,14 @@ export function BrookPortfolio() {
             reducedMotion={reducedMotion}
             onOpenPhoto={setSelectedPhotoIndex}
           />
-          <ServicesAndContact />
+          <PackagesSection
+            selectedPackage={selectedPackage}
+            onSelectPackage={setSelectedPackage}
+          />
+          <ServicesAndContact
+            selectedPackage={selectedPackage}
+            onClearPackage={() => setSelectedPackage(null)}
+          />
         </main>
         <PhotoLightboxModal
           photos={SITE.photos}

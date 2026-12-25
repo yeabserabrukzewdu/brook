@@ -5,6 +5,7 @@ const NAV_LINKS = [
   { href: '#work', label: 'Experience' },
   { href: '#videos', label: 'Videos' },
   { href: '#services', label: 'Services' },
+  { href: '#packages', label: 'Packages' },
 ];
 
 export function Navbar() {

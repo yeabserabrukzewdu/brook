@@ -77,6 +77,62 @@ export interface VideoChannel {
   activeLabel: string;
 }
 
+export type PackageId = 'tiktok' | 'instagram' | 'both';
+
+export interface SocialStat {
+  id: 'tiktok' | 'instagram';
+  platform: string;
+  followers: string;
+}
+
+export interface ContentPackage {
+  id: PackageId;
+  name: string;
+  price: string;
+  currency: string;
+  platforms: ('tiktok' | 'instagram')[];
+  highlight?: string;
+  featured?: boolean;
+  features: string[];
+}
+
+export const RATE_CARD_POSTER_URL =
+  '/assets/aistudio/IMG_20261225_174236_358_565fdaa9.jpg';
+
+export const SOCIAL_STATS: SocialStat[] = [
+  { id: 'tiktok', platform: 'TikTok', followers: '290 Followers' },
+  { id: 'instagram', platform: 'Instagram', followers: '33.2K Followers' },
+];
+
+export const CONTENT_PACKAGES: ContentPackage[] = [
+  {
+    id: 'tiktok',
+    name: 'TikTok Video',
+    price: '80,000',
+    currency: 'ETB',
+    platforms: ['tiktok'],
+    features: ['1 Creative Video', 'High-Quality Content', 'On-Time Delivery'],
+  },
+  {
+    id: 'instagram',
+    name: 'Instagram Video',
+    price: '50,000',
+    currency: 'ETB',
+    platforms: ['instagram'],
+    features: ['1 Creative Post/Reel', 'Trendy & Engaging', 'On-Time Delivery'],
+  },
+  {
+    id: 'both',
+    name: 'Both Platforms',
+    price: '100,000',
+    currency: 'ETB',
+    platforms: ['tiktok', 'instagram'],
+    highlight: 'Best Value · Save 30,000 ETB',
+    featured: true,
+    features: ['1 TikTok + 1 Instagram', 'Maximum Reach', 'On-Time Delivery'],
+  },
+];
+
 /* Edit these values to populate live video URLs, 15 portfolio photos, TikTok slide clips, and booking details. */
 export const SITE: SiteConfig = {
   hero: {
